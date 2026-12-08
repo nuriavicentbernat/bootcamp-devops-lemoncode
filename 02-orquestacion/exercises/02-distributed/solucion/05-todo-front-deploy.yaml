@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-front-deploy
+  namespace: todo-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      front: todo-front
+  template:
+    metadata:
+      labels:
+        front: todo-front
+    spec:
+      containers:
+      - name: todo-front-app
+        image: lemoncodersbc/lc-todo-front:v5-2024
+        ports:
+        - containerPort: 80

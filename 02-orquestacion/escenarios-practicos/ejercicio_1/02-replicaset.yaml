@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: backend
+  namespace: ejercicio
+  labels:
+    app: backend
+    created-by: backend-team
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+        created-by: backend-team
+    spec:
+      containers:
+        - name: main
+          image: lemoncodersbc/go-hello-world:latest
+          ports:
+            - containerPort: 80
+
+

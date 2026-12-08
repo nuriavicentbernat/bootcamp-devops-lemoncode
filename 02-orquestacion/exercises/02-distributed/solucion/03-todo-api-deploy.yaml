@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-api-deploy
+  namespace: todo-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      api: todo-api
+  template:
+    metadata:
+      labels:
+        api: todo-api
+    spec:
+      containers:
+      - name: todo-api-app
+        image: lemoncodersbc/lc-todo-api:v5-2024
+        envFrom:
+        - configMapRef:
+            name: todo-api-cf
+

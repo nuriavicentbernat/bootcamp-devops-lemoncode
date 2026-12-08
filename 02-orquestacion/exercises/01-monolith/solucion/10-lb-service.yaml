@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: todo-app2-lb
+  namespace: todo-app2
+spec:
+  selector:
+    app: todo-app2-deployment
+  ports:
+  - port: 80
+    targetPort: 3000
+  type: LoadBalancer

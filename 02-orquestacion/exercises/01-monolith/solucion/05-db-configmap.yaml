@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: todo-app2-cm
+  namespace: todo-app2
+data:
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: postgres

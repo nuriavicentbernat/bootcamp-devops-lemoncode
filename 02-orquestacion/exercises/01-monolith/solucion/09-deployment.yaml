@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todoapp2-deployment
+  namespace: todo-app2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todo-app2-deployment
+  template:
+    metadata:
+      labels:
+        app: todo-app2-deployment
+    spec:
+      containers:
+      - name: todoapp2-app
+        image: lemoncodersbc/lc-todo-monolith-db:v5-2024
+        ports:
+        - containerPort: 3000
+        envFrom:
+        - configMapRef:
+            name: todoapp2-deployment-configmap

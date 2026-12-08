@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: todo-app2-statefulset
+  namespace: todo-app2
+spec:
+  selector:
+    matchLabels:
+      app: todo-app2
+  serviceName: todo-app2-svc
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: todo-app2
+    spec:
+      containers:
+      - name: todo-app2-db
+        image: lemoncodersbc/lc-todo-monolith-psql:v5-2024
+        ports:
+        - containerPort: 5432
+          name: postgres
+        volumeMounts:
+        - name: todo-app2-pvc
+          mountPath: /var/lib/postgresql/data
+        envFrom:
+        - configMapRef: 
+            name: todo-app2-cm
+      volumes:
+      - name: todo-app2-pvc
+        persistentVolumeClaim:
+          claimName: todo-app2-pvc
+
+      

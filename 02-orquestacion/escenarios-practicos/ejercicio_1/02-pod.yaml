@@ -9,6 +9,6 @@ metadata:
 spec:
   containers:
   - name: main
-    image: lemoncodersbc/go-hello-world:v1
+    image: lemoncodersbc/go-hello-world:latest
     ports:
       - containerPort: 80
